@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeKid - Functional UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <span class="icon-btn" onclick="history.back()">‹</span>
+            <span class="title">Current Location</span>
+            <span class="icon-btn" id="refresh-btn">⟳</span>
+        </header>
+
+        <!-- बच्चे की प्रोफाइल -->
+        <div class="child-profile">
+            <div class="avatar">E</div>
+            <div>
+                <div class="name">Emma Johnson • 10 years</div>
+            </div>
+        </div>
+
+        <!-- मैप -->
+        <div class="map-container">
+            <div class="map-overlay-loader" id="map-loader">
+                <p>Loading map...</p>
+            </div>
+            <div id="map"></div>
+            <div class="live-indicator">LIVE</div>
+        </div>
+
+        <!-- वर्तमान लोकेशन की जानकारी -->
+        <div class="info-card">
+            <div class="icon-wrapper" style="background-color: #e8f5e9;">
+                <svg style="color: var(--primary-green);" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+            </div>
+            <div class="card-content">
+                <div class="title" id="location-title">Current Location</div>
+                <div class="subtitle" id="location-subtitle">Fetching location... • Just now</div>
+            </div>
+        </div>
+
+        <!-- सेफ्टी एक्शन -->
+        <div class="section-title">Safety Actions</div>
+        <div class="action-card" id="share-location-btn">
+            <div class="icon-wrapper" style="background-color: #fff3e0;">
+                <svg style="color: var(--primary-orange);" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
+            </div>
+            <div class="card-content">
+                <div class="title">Share Location</div>
+                <div class="subtitle">Send current location to trusted contacts</div>
+            </div>
+            <div class="arrow-icon">›</div>
+        </div>
+    </div>
+
+    <!-- शेयर लोकेशन का बॉटम शीट -->
+    <div id="modal-overlay"></div>
+    <div id="share-modal">
+        <div class="modal-title">Share Location For</div>
+        <ul>
+            <li data-duration="15 minutes">15 minutes</li>
+            <li data-duration="1 hour">1 hour</li>
+            <li data-duration="until you stop sharing">Until I stop</li>
+        </ul>
+    </div>
+    
+    <!-- स्नैकबार -->
+    <div id="snackbar"></div>
+
+    <script src="script.js"></script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDZvlHR3xOe6eEdTZ7RE1DqGYJykyEBxDQ&callback=initMap"></script>
+</body>
+</html>
